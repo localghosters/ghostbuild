@@ -66,6 +66,8 @@ def _project_section(project: dict[str, Any] | None) -> str:
         ("Requires Python", project["requires_python"]),
         ("Lock files", ", ".join(project["lock_files"])),
     ]  # fmt: skip
+    if not project["requires_python"]:
+        rows = [row for row in rows if row[0] != "Requires Python"]
     return f"<section><h2>Project</h2>{_kv_table(rows)}{_list(project['notes'], 'note')}</section>"
 
 

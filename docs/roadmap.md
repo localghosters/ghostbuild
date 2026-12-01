@@ -9,11 +9,15 @@ ideas, not a promise or a schedule. Open an issue to discuss or claim an item.
 - Docker rebuild and an explicit same-host fallback
 - Terminal, JSON and HTML reports
 
+## Done (0.4.0)
+
+- Node.js adapter (`npm pack`), Markdown report, `SOURCE_DATE_EPOCH` pinning
+
 ## Ideas
 
 | Area | Idea | Label |
 | --- | --- | --- |
-| Ecosystems | Node.js adapter (npm pack) | `enhancement`, `help wanted` |
+| Ecosystems | Node.js: optional dependency installation, yarn/pnpm support, Windows testing | `enhancement`, `help wanted` |
 | Ecosystems | Cargo, Go and Java adapters | `enhancement`, `help wanted` |
 | Comparison | Additional archive formats (for example zip-based sdists, `.jar`) | `enhancement` |
 | Comparison | Optional normalised policy, always reported separately from exact | `research` |

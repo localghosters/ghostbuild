@@ -63,12 +63,17 @@ def redact_secrets(text: str, environ: Mapping[str, str] | None = None) -> str:
     return _URL_CREDENTIALS.sub(f"{REDACTED}@", text)
 
 
-def capture_host_environment(build_tool: str | None, env: Mapping[str, str]) -> EnvironmentInfo:
-    """Describe the machine GhostBuild is running on (names of variables only)."""
+def capture_host_environment(
+    build_tool: str | None, env: Mapping[str, str], *, python: bool = True
+) -> EnvironmentInfo:
+    """Describe the machine GhostBuild is running on (names of variables only).
+
+    ``python=False`` leaves the Python facts empty for builds that do not use Python.
+    """
     return EnvironmentInfo(
         runtime="host",
-        python_version=platform.python_version(),
-        python_implementation=platform.python_implementation(),
+        python_version=platform.python_version() if python else None,
+        python_implementation=platform.python_implementation() if python else None,
         os=platform.platform(),
         architecture=platform.machine(),
         build_tool=build_tool,

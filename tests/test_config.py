@@ -27,7 +27,7 @@ def test_defaults_when_no_file(tmp_path):
     config = load_config(None, tmp_path)
     assert config.source is None
     assert config.comparison.policy == "exact"
-    assert config.artifacts.patterns == ["*.whl", "*.tar.gz"]
+    assert config.artifacts.patterns == ["*.whl", "*.tar.gz", "*.tgz"]
     assert config.build.timeout_seconds == 900
 
 

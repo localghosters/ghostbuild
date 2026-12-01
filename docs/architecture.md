@@ -58,10 +58,12 @@ An adapter implements `ghostbuild.adapters.base.BuildAdapter`:
 | `build_command` | Argument list (never a shell string) for a local build. |
 | `container_image`, `container_script` | How to build inside Docker. |
 | `collect_warnings` | Reproducibility risks visible from metadata. |
+| `python_based` (attribute) | Whether reports should record Python interpreter facts for this adapter's builds. |
+| `copy_root_excludes` (attribute) | Names left out of the source copy at the project root; `None` keeps the engine default (`build`, `dist`, `.eggs`, `ghostbuild-results`). |
 
 Register a new adapter in `ghostbuild/adapters/__init__.py`. The engine does not
 need to change. Artifact discovery uses the configured glob patterns and
-`engine/archives.py` currently understands zip (wheel) and tar.gz (sdist) archives.
+`engine/archives.py` currently understands zip (wheel) and tar.gz (sdist, npm `.tgz`) archives.
 
 ## Safety design
 

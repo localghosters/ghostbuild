@@ -20,6 +20,12 @@ class BuildAdapter(ABC):
     id: str
     #: Human-readable language name.
     language: str
+    #: Whether builds depend on the Python interpreter (controls whether reports record Python facts).
+    python_based: bool = False
+    #: Names left out of the source copy at the project root. ``None`` means the engine default
+    #: (``build``, ``dist``, ``.eggs``, ``ghostbuild-results``); adapters that need those
+    #: directories as real inputs override it.
+    copy_root_excludes: tuple[str, ...] | None = None
 
     @abstractmethod
     def detect(self, project_dir: Path) -> bool:

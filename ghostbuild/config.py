@@ -38,7 +38,8 @@ env_passthrough = []
 
 [artifacts]
 # Glob patterns, relative to each build's output directory.
-patterns = ["*.whl", "*.tar.gz"]
+# *.whl and *.tar.gz are Python artifacts, *.tgz is what npm pack produces.
+patterns = ["*.whl", "*.tar.gz", "*.tgz"]
 
 [comparison]
 # Only "exact" (SHA-256 of every artifact) is implemented.
@@ -67,6 +68,11 @@ build_command = []
 docker_image = ""
 # Requirement installed inside the container to provide the build frontend.
 build_requirement = "build"
+
+[node]
+# Docker image for the independent rebuild. Empty means node:<major>-slim, using the
+# major version of the node found on this machine.
+docker_image = ""
 """
 
 
@@ -79,7 +85,7 @@ class BuildSettings:
 
 @dataclass
 class ArtifactSettings:
-    patterns: list[str] = field(default_factory=lambda: ["*.whl", "*.tar.gz"])
+    patterns: list[str] = field(default_factory=lambda: ["*.whl", "*.tar.gz", "*.tgz"])
 
 
 @dataclass
@@ -108,6 +114,11 @@ class PythonSettings:
 
 
 @dataclass
+class NodeSettings:
+    docker_image: str | None = None
+
+
+@dataclass
 class Config:
     """Effective configuration (defaults plus any ``ghostbuild.toml`` overrides)."""
 
@@ -117,6 +128,7 @@ class Config:
     workspace: WorkspaceSettings = field(default_factory=WorkspaceSettings)
     report: ReportSettings = field(default_factory=ReportSettings)
     python: PythonSettings = field(default_factory=PythonSettings)
+    node: NodeSettings = field(default_factory=NodeSettings)
     source: Path | None = None  # file the configuration was loaded from, if any
 
 
@@ -153,6 +165,7 @@ _SCHEMA: dict[str, dict[str, str]] = {
     "workspace": {"temp_dir": "str", "include_vcs": "bool", "exclude": "strlist"},
     "report": {"output_dir": "str", "format": "str"},
     "python": {"build_command": "strlist", "docker_image": "str", "build_requirement": "str"},
+    "node": {"docker_image": "str"},
 }  # fmt: skip
 
 _ENV_NAME = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
@@ -186,6 +199,8 @@ def parse_config(data: dict[str, Any], source: Path | None = None) -> Config:
         config.workspace.temp_dir = None
     if not config.python.docker_image:
         config.python.docker_image = None
+    if not config.node.docker_image:
+        config.node.docker_image = None
     _validate(config, where)
     return config
 

@@ -94,8 +94,10 @@ def _compare_pair(
 
 
 def _inspect(comparison: ArtifactComparison, a: ArtifactInfo, b: ArtifactInfo) -> None:
-    if comparison.kind not in ("wheel", "sdist"):
-        comparison.notes.append("Deep inspection is only available for wheel and sdist archives.")
+    if comparison.kind not in ("wheel", "sdist", "npm-package"):
+        comparison.notes.append(
+            "Deep inspection is only available for wheel, sdist and npm package archives."
+        )
         return
     if not a.path or not b.path:
         comparison.notes.append("Artifact files were not available for deep inspection.")

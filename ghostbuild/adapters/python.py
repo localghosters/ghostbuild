@@ -60,6 +60,7 @@ class PythonAdapter(BuildAdapter):
 
     id = "python"
     language = "Python"
+    python_based = True
 
     def detect(self, project_dir: Path) -> bool:
         if (project_dir / "setup.py").is_file() or (project_dir / "setup.cfg").is_file():

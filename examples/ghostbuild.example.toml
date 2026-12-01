@@ -15,7 +15,8 @@ env_passthrough = []
 
 [artifacts]
 # Glob patterns, relative to each build's output directory.
-patterns = ["*.whl", "*.tar.gz"]
+# *.whl and *.tar.gz are Python artifacts, *.tgz is what npm pack produces.
+patterns = ["*.whl", "*.tar.gz", "*.tgz"]
 
 [comparison]
 # Only "exact" (SHA-256 of every artifact) is implemented.
@@ -44,3 +45,8 @@ build_command = []
 docker_image = ""
 # Requirement installed inside the container to provide the build frontend.
 build_requirement = "build"
+
+[node]
+# Docker image for the independent rebuild. Empty means node:<major>-slim, using the
+# major version of the node found on this machine.
+docker_image = ""

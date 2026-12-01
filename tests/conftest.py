@@ -132,7 +132,8 @@ class FakeRunner:
             mount = next(a for a in argv if a.endswith("target=/out"))
             output_dir = Path(mount.split("source=")[1].split(",")[0])
         else:
-            output_dir = Path(argv[argv.index("--outdir") + 1]) if "--outdir" in argv else Path(argv[-1])
+            flag = next((f for f in ("--outdir", "--pack-destination") if f in argv), None)
+            output_dir = Path(argv[argv.index(flag) + 1]) if flag else Path(argv[-1])
         self.build_count += 1
         number = self.build_count
         stdout = self.stdout

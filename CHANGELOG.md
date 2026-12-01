@@ -4,16 +4,27 @@ All notable changes are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.4.0] - 2026-11-29
+
+### Added
+- Node.js adapter: detects `package.json` and builds the artifact with `npm pack`, locally or in a
+  `node:<major>-slim` container. Reports name, version, lock files, `engines.node` and warnings about
+  lifecycle scripts, missing lock files and committed `dist/`/`build/`/`node_modules`.
+- `[node] docker_image` setting; `*.tgz` added to the default artifact patterns.
+- `npm-package` artifact kind; npm tarballs get the same member-level inspection as other archives.
+- `examples/node-sample`, a tiny package for trying the adapter.
+- Adapter hooks `python_based` and `copy_root_excludes`, so the engine no longer assumes Python.
+
+### Changed
+- Reports no longer record Python interpreter facts, or show "Requires Python", for non-Python builds.
+- `.tgz` files are classified as npm packages instead of Python sdists.
+- Python 3.14 added to the CI matrix and package classifiers (the suite passes on 3.14).
 
 ### Fixed
 - Test suite: zip fixtures now set the Unix creator explicitly, so permission tests behave
   the same on Windows; two metadata tests no longer pass vacuously on empty results.
 - pytest now imports the source tree (`pythonpath`), so a previously installed copy of
   GhostBuild can never be tested by accident.
-
-### Changed
-- Python 3.14 added to the CI matrix and package classifiers (the suite passes on 3.14).
 
 ## [0.3.0] - 2026-11-16
 

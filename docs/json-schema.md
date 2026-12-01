@@ -2,7 +2,10 @@
 
 `result.json` is written by `ghostbuild verify` (and by `compare --output`). The
 structure below is stable within a `schema_version`; fields are only added, renamed or
-removed with a version bump. `ghostbuild report` refuses results with an unknown version.
+removed with a version bump. New values may appear in enumerated fields such as artifact
+`kind` within a version, so consumers should tolerate unknown values. Facts that do not apply to a
+build are `null`, for example `python_version` in the environment of a Node.js build.
+`ghostbuild report` refuses results with an unknown version.
 
 Current `schema_version`: `"1"`.
 
@@ -24,7 +27,7 @@ Current `schema_version`: `"1"`.
 | `comparison.summary` | object | `total`, `matching`, `different`, `missing`, `additional`. |
 | `comparison.artifacts[]` | object | See below. |
 
-Artifact entry: `name`, `kind` (`wheel`/`sdist`/`file`), `status`
+Artifact entry: `name`, `kind` (`wheel`/`sdist`/`npm-package`/`file`), `status`
 (`match`/`different`/`missing`/`additional`), `original` and `rebuilt`
 (each `{name, kind, size, sha256}` or null), `file_differences[]`,
 `metadata_differences[]`, `member_order_differs`, `members_compared`,

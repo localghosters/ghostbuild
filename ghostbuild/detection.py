@@ -23,5 +23,5 @@ def detect_project(path: Path | str) -> tuple[BuildAdapter, ProjectInfo]:
     raise UnsupportedProjectError(
         f"No supported project found in {root}. Supported ecosystems: {supported}. "
         "For Python, GhostBuild looks for pyproject.toml (with [build-system], [project] or "
-        "[tool.poetry]), setup.py or setup.cfg."
+        "[tool.poetry]), setup.py or setup.cfg. For Node.js it looks for package.json."
     )

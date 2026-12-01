@@ -6,7 +6,7 @@ GhostBuild is a local-first command-line tool that independently rebuilds a soft
 project and compares the resulting artifacts, so you can see whether your build is
 reproducible and, if not, which files differ.
 
-> **Status: 0.3.0, early.** Only Python projects are supported.
+> **Status: 0.4.0, early.** Python and Node.js (npm packages) projects are supported.
 
 ## Why it exists
 
@@ -34,7 +34,8 @@ Verdicts:
 ## Features
 
 - Python projects: setuptools, Hatch, Poetry, PDM (and Flit) detected via `pyproject.toml`; legacy `setup.py` projects too.
-- Wheel and sdist artifacts, compared by SHA-256.
+- Node.js projects: a `package.json` is packed with `npm pack` and the `.tgz` is compared.
+- Wheel, sdist and npm tarball artifacts, compared by SHA-256.
 - For differing archives: per-member differences, timestamp/mode metadata, wheel `WHEEL`/`METADATA` fields, and hypotheses clearly labelled as unconfirmed.
 - Optional `SOURCE_DATE_EPOCH` pinning for both builds, always disclosed in the report.
 - Docker isolation, with a same-host fallback that needs explicit approval and is labelled in every report.
@@ -113,7 +114,8 @@ Everything is optional. See [docs/configuration.md](docs/configuration.md) and
 | Ecosystem | Status |
 | --- | --- |
 | Python (wheel, sdist) | Implemented |
-| Node.js, Cargo, Go, Java | Planned, **not implemented** |
+| Node.js (`npm pack` tarball) | Implemented, early: see the limits in the docs |
+| Cargo, Go, Java | Planned, **not implemented** |
 
 Details: [docs/supported-ecosystems.md](docs/supported-ecosystems.md).
 
@@ -124,7 +126,8 @@ Building runs arbitrary project code (build backends, `setup.py`, hooks). Only v
 - Nothing is built without consent (`--yes` or an interactive confirmation). `scan` and `compare` never build.
 - The plan states what runs on the host and what runs in Docker.
 - Docker mode mounts the source read-only, drops capabilities and sets `no-new-privileges`.
-  The container downloads the build frontend and build requirements.
+  The Python container downloads the build frontend and build requirements; the Node.js
+  container runs `npm pack` and installs nothing itself.
 - If Docker is unavailable, `--isolation auto` stops and asks. A local rebuild uses the same
   interpreter and tools as the original build, so it only shows repeatability on this machine.
   A match is labelled "same-host check only". `--isolation docker` never falls back.
@@ -135,7 +138,8 @@ Building runs arbitrary project code (build backends, `setup.py`, hooks). Only v
 
 ## Limitations
 
-- Python only.
+- Python and Node.js only. The Node.js adapter packs with `npm pack`; it does not install
+  dependencies, so projects whose `prepare`/`prepack` scripts need them must have them installed first.
 - Only the `exact` comparison policy exists. There is no normalised comparison.
 - Hypotheses are hints from patterns, not proof of cause.
 - The Docker rebuild installs build tools from the network, so differing package versions between builds are possible; unpinned build requirements are flagged as a warning.

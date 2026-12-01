@@ -91,7 +91,7 @@ def _build_locally(
 ) -> BuildRecord:
     command = adapter.build_command(dirs.source, dirs.output, config)
     result = run_command(command, cwd=dirs.source, env=env, timeout=timeout)
-    environment = capture_host_environment(adapter.describe_build_tool(), env)
+    environment = capture_host_environment(adapter.describe_build_tool(), env, python=adapter.python_based)
     return _record(label, "local", result, environment, config.artifacts.patterns, dirs.output)
 
 
@@ -232,6 +232,7 @@ def verify_project(
         "include_vcs": config.workspace.include_vcs,
         "extra_excludes": config.workspace.exclude,
         "skip_paths": skip_paths,
+        "root_excludes": adapter.copy_root_excludes,
     }
     rebuilt: BuildRecord | None = None
 

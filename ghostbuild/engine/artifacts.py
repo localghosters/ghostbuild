@@ -13,12 +13,14 @@ from ghostbuild.utils.hashing import sha256_file
 
 
 def classify_artifact(name: str) -> str:
-    """Return ``"wheel"``, ``"sdist"`` or ``"file"`` from the file name (Python conventions)."""
+    """Return ``"wheel"``, ``"sdist"``, ``"npm-package"`` or ``"file"`` from the file name."""
     lowered = name.lower()
     if lowered.endswith(".whl"):
         return "wheel"
-    if lowered.endswith((".tar.gz", ".tgz")):
+    if lowered.endswith(".tar.gz"):
         return "sdist"
+    if lowered.endswith(".tgz"):
+        return "npm-package"
     return "file"
 
 

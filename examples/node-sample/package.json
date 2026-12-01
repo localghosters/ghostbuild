@@ -1,0 +1,8 @@
+{
+  "name": "ghostbuild-node-sample",
+  "version": "0.1.0",
+  "description": "A tiny package used to try GhostBuild's Node.js adapter.",
+  "main": "index.js",
+  "files": ["index.js"],
+  "license": "MIT"
+}

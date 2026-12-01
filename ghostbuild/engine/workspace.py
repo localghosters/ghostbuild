@@ -91,16 +91,20 @@ def copy_source(
     include_vcs: bool = False,
     extra_excludes: Iterable[str] = (),
     skip_paths: Iterable[Path] = (),
+    root_excludes: Iterable[str] | None = None,
 ) -> None:
     """Copy a project into a fresh ``destination`` without generated build output.
 
     Symlinks are copied as symlinks, never followed. ``skip_paths`` are absolute
-    paths (for example the report output directory) to leave out.
+    paths (for example the report output directory) to leave out. ``root_excludes``
+    replaces ``ROOT_ONLY_EXCLUDES`` when given (adapters whose ``dist/`` or ``build/``
+    directories are real inputs, such as npm packages, use this).
     """
     if destination.exists():
         raise PathError(f"Destination already exists: {destination}")
     root = project_dir.resolve()
     skipped = {p.resolve() for p in skip_paths}
+    at_root = set(ROOT_ONLY_EXCLUDES if root_excludes is None else root_excludes)
     anywhere = [*ANYWHERE_EXCLUDES, *extra_excludes]
     if not include_vcs:
         anywhere.extend(VCS_EXCLUDES)
@@ -109,7 +113,7 @@ def copy_source(
         here = Path(directory).resolve()
         ignored = {n for n in names if any(fnmatch.fnmatch(n, pat) for pat in anywhere)}
         if here == root:
-            ignored |= {n for n in names if n in ROOT_ONLY_EXCLUDES}
+            ignored |= {n for n in names if n in at_root}
         ignored |= {n for n in names if (here / n).resolve() in skipped}
         return ignored
 

@@ -106,8 +106,8 @@ def test_missing_and_non_directory_paths(tmp_path):
         detect_project(a_file)
 
 
-def test_adapter_registry_contains_python_only():
-    assert [a.id for a in get_adapters()] == ["python"]
+def test_adapter_registry_order_puts_python_first():
+    assert [a.id for a in get_adapters()] == ["python", "node"]
 
 
 def test_unpinned_build_requirements_produce_warning(make_project):

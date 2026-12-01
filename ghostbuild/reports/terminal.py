@@ -68,6 +68,8 @@ def render_scan(console: Console, project: dict[str, Any], tools: dict[str, str 
         ("Build requirements", ", ".join(project["build_requires"]) or "-"),
         ("Lock files", ", ".join(project["lock_files"]) or "none"),
     ]  # fmt: skip
+    if not project["requires_python"]:
+        rows = [row for row in rows if row[0] != "Requires Python"]
     for key, value in rows:
         table.add_row(key, Text(str(value)))
     console.print(table)

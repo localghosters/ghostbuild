@@ -43,7 +43,7 @@ for contribution (none of these exist yet unless stated otherwise):
 
 | Area | Notes |
 | --- | --- |
-| Ecosystem adapters | Node.js, Cargo, Go, Java. Implement `BuildAdapter` ([docs](docs/supported-ecosystems.md)). |
+| Ecosystem adapters | Cargo, Go, Java. Implement `BuildAdapter` ([docs](docs/supported-ecosystems.md)). The Node.js adapter exists and can be improved. |
 | Comparison | Additional archive formats; normalised policies that are always labelled as not exact. |
 | Diagnostics | Better, evidence-based explanations of why artifacts differ. |
 | Isolation | Other isolation providers (for example Podman). |

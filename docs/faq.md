@@ -32,7 +32,8 @@ results will be reported separately and never presented as an exact match.
 
 ## Which projects are supported?
 
-Python projects with a `pyproject.toml` or `setup.py`. See
+Python projects (`pyproject.toml` or `setup.py`) and Node.js projects (`package.json`, packed
+with `npm pack`). See
 [supported-ecosystems.md](supported-ecosystems.md).
 
 ## Does GhostBuild send any data anywhere?
