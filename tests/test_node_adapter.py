@@ -105,8 +105,9 @@ def test_invalid_package_json_is_a_clear_error(make_project, text, message):
 
 
 def test_build_command_is_an_argument_list_without_a_shell(fake_node):
-    command = NodeAdapter().build_command(Path("<source>"), Path("/out dir"), Config())
-    assert command == ["/fake/bin/npm", "pack", "--pack-destination", "/out dir", "--no-update-notifier"]
+    out = Path("/out dir")
+    command = NodeAdapter().build_command(Path("<source>"), out, Config())
+    assert command == ["/fake/bin/npm", "pack", "--pack-destination", str(out), "--no-update-notifier"]
 
 
 def test_there_is_no_custom_build_command(fake_node):
@@ -137,7 +138,8 @@ def test_container_environment_report_script_really_runs():
     """Runs only GhostBuild's own report snippet (it calls ``npm --version``), never project code."""
     script = NodeAdapter().container_script(Config())
     js = script.split("node -e '", 1)[1].split("'\nnpm pack", 1)[0]
-    done = subprocess.run([shutil.which("node"), "-e", js], capture_output=True, text=True, timeout=60, check=True)
+    done = subprocess.run([shutil.which("node"), "-e", js], capture_output=True, text=True, timeout=60, check=True,
+                          stdin=subprocess.DEVNULL)
     line = next(l for l in done.stdout.splitlines() if l.startswith("GHOSTBUILD_ENV "))
     report = json.loads(line.split(" ", 1)[1])
     assert report["build_tool"].startswith("npm ") and " / node v" in report["build_tool"]
